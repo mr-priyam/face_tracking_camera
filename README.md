@@ -1,14 +1,14 @@
 
 # Face Tracking Camera
 
-This project uses Python, OpenCV, and MediaPipe to perform real-time face tracking using a webcam and optionally control a servo motor using Arduino.
+This project uses Python, OpenCV, and MediaPipe to track a person's nose position from a webcam feed and optionally control pan/tilt servos using Arduino.
 
 ## Features
 
-* Real-time face detection
-* Face tracking using bounding box
-* FPS display
-* Arduino-based servo control (optional)
+* Real-time pose landmark detection
+* Nose-position tracking with on-screen debug overlay
+* PID-based pan/tilt servo control
+* Arduino-based serial servo control
 * Works with webcam or external camera
 
 ## Requirements
@@ -50,11 +50,23 @@ pip install -r requirements.txt
 python3 face_tracking_camera.py
 ```
 
+The Python script opens the serial port configured in `SERIAL_PORT` before starting the webcam. Update this value in `face_tracking_camera.py` to match your Arduino port.
+
 ### Run Arduino Servo Control
 
 1. Open `face_tracker.ino` in Arduino IDE
 2. Select the correct board and port
 3. Upload the code to your Arduino
+
+## Testing
+
+Run the unit tests from the project root:
+
+```bash
+python3 -m unittest discover -v
+```
+
+The tests cover the servo clamp helper and PID controller logic without requiring a webcam or Arduino.
 
 ## Notes
 
@@ -77,6 +89,7 @@ face_tracking_camera/
 ├── face_tracking_camera.py   # Main Python script
 ├── face_tracker.ino          # Arduino code for servo control
 ├── requirements.txt
+├── tests/                    # Unit tests
 ├── README.md
 ```
 
